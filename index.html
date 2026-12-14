@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>蒋廷墚 · UI 作品集</title>
+<style>
+@page { size: 210mm 297mm; margin: 0; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:#101418;background:#fff;}
+.page{width:210mm;height:296.4mm;position:relative;overflow:hidden;background:#fff;
+  padding:15mm 15mm 16mm;display:flex;flex-direction:column;page-break-after:always;}
+.page:last-child{page-break-after:auto;}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:7.4pt;letter-spacing:.06em;color:#9AA3AE;flex:0 0 auto;}
+.top .l{font-weight:700;color:#101418;font-size:8.2pt;letter-spacing:.02em;}
+.top .l em{font-style:normal;font-weight:400;color:#9AA3AE;font-size:7.4pt;margin-left:1.5mm;}
+.head{margin-top:9mm;flex:0 0 auto;}
+.head h2{font-size:22pt;font-weight:700;letter-spacing:-.02em;line-height:1.28;}
+.head .sub{font-size:9pt;color:#5A6470;margin-top:3.2mm;line-height:1.6;}
+.stage{flex:1;display:flex;align-items:center;gap:13mm;min-height:0;margin-top:2mm;}
+.phone{flex:0 0 auto;width:330px;background:#0F1216;border-radius:38px;padding:6px;box-shadow:0 22px 55px rgba(16,20,24,.16);}
+.phone img{width:100%;display:block;border-radius:33px;}
+.notes{flex:1;display:flex;flex-direction:column;gap:5.6mm;padding-right:2mm;}
+.note b{display:inline-block;font-size:7pt;font-weight:700;color:#2B5CE6;letter-spacing:.06em;margin-bottom:1.4mm;}
+.note.o b{color:#D9822B;}
+.note h4{font-size:10.4pt;font-weight:700;margin-bottom:1.4mm;line-height:1.35;}
+.note p{font-size:8.2pt;color:#5A6470;line-height:1.62;}
+.dnote{flex:0 0 auto;border-left:1.6pt solid #C6D4F5;padding-left:3.2mm;margin-bottom:1.2mm;}
+.dnote b{display:block;font-size:5.9pt;letter-spacing:.2em;color:#2B5CE6;font-weight:700;margin-bottom:1mm;}
+.dnote span{display:block;font-size:7pt;color:#8A94A0;line-height:1.62;}
+.concl{margin-top:5mm;flex:0 0 auto;border-top:1px solid #E3E7EA;padding-top:4mm;
+  font-size:9.4pt;color:#39414B;display:flex;gap:4mm;align-items:baseline;}
+.concl i{font-style:normal;font-size:6.8pt;letter-spacing:.16em;color:#9AA3AE;flex:0 0 auto;}
+.concl b{font-weight:700;color:#101418;}
+.foot{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;justify-content:space-between;
+  font-size:6.6pt;letter-spacing:.14em;color:#B6BFCA;}
+
+/* 封面 */
+.cover{background:#F4F6F8;padding:0;display:block;}
+.cover::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle 640px at 90% 18%,rgba(43,92,230,.09),transparent 66%);}
+.cover .shot{position:absolute;right:-9mm;top:50mm;transform:rotate(6deg);width:342px;z-index:1;
+  border-radius:42px;background:#14181C;padding:6px;box-shadow:0 48px 110px rgba(16,20,24,.26);}
+.cover .shot img{width:100%;display:block;border-radius:36px;}
+.cover .in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:22mm 16mm 18mm;}
+.cover .kick{font-size:7pt;letter-spacing:.34em;color:#2B5CE6;font-weight:700;}
+.cover h1{font-size:34pt;line-height:1.34;color:#101418;font-weight:700;letter-spacing:-.03em;margin-top:auto;}
+.cover h1 span{color:#2B5CE6;}
+.cover .tagline{color:#5A6470;font-size:9.6pt;line-height:1.9;margin-top:8mm;}
+.cover .pills{display:flex;gap:3mm;margin-top:8mm;}
+.cover .pills span{font-size:7pt;color:#5A6470;border:1px solid #DDE2E7;background:#fff;padding:1.7mm 3.2mm;border-radius:6mm;}
+.cover .idcard{display:grid;grid-template-columns:1fr 1.4fr .9fr .55fr;gap:4mm;
+  border-top:1px solid #DFE4E9;padding-top:5.5mm;margin-top:auto;}
+.cover .idcard .k{font-size:6pt;letter-spacing:.2em;color:#9AA3AE;}
+.cover .idcard .v{font-size:10.6pt;color:#101418;font-weight:600;margin-top:1.8mm;}
+.cover .idcard .r{text-align:right;}
+.cover .demo{position:absolute;right:84mm;top:96mm;width:46mm;text-align:right;z-index:3;
+  font-size:7pt;line-height:1.7;color:#7C8794;}
+.cover .demo .tag{display:block;font-size:5.8pt;letter-spacing:.2em;color:#2B5CE6;font-weight:700;margin-bottom:1.4mm;}
+.cover .demo::after{content:"";position:absolute;right:-11.5mm;top:5.6mm;width:9.5mm;height:1px;background:#C6CED8;}
+
+/* 概览 */
+.ov{display:flex;gap:9mm;margin-top:6mm;flex:1;align-items:center;min-height:0;}
+.ov .c{flex:1;border:1px solid #E3E7EA;border-radius:4mm;padding:7mm;display:flex;flex-direction:column;align-items:center;}
+.ov .c .mini{width:176px;background:#0F1216;border-radius:24px;padding:4px;box-shadow:0 14px 30px rgba(16,20,24,.14);margin-bottom:6mm;}
+.ov .c .mini img{width:100%;display:block;border-radius:20px;}
+.ov .c .k{font-size:6.2pt;letter-spacing:.2em;color:#9AA3AE;align-self:flex-start;}
+.ov .c h3{font-size:17pt;font-weight:700;margin-top:2mm;align-self:flex-start;letter-spacing:-.01em;}
+.ov .c p{font-size:8.2pt;color:#5A6470;line-height:1.66;margin-top:2.6mm;align-self:flex-start;}
+.ov .c .tags{display:flex;flex-wrap:wrap;gap:2mm;margin-top:4mm;align-self:flex-start;}
+.ov .c .tags span{font-size:6.8pt;padding:1.2mm 2.8mm;border-radius:4mm;border:1px solid #E3E7EA;color:#5A6470;}
+.ov .c .tags .on{background:#2B5CE6;border-color:#2B5CE6;color:#fff;}
+.ov .c .tags .oo{background:#D9822B;border-color:#D9822B;color:#fff;}
+.ov .c .m{font-size:6.8pt;color:#9AA3AE;margin-top:auto;padding-top:5mm;align-self:flex-start;letter-spacing:.04em;}
+.ov .c .gh{font-size:6.8pt;color:#7C8794;margin-top:1.6mm;align-self:flex-start;letter-spacing:.02em;}
+.ov .c .gh a{color:#2B5CE6;text-decoration:none;font-weight:600;}
+.role{display:flex;gap:8mm;align-items:center;border-top:1px solid #E3E7EA;padding-top:5mm;margin-top:5mm;}
+.role .k{font-size:6.6pt;letter-spacing:.18em;color:#9AA3AE;flex:0 0 auto;}
+.role .v{font-size:8.6pt;color:#39414B;line-height:1.7;}
+
+/* 对比页 */
+.cmp2{flex:1;display:flex;gap:11mm;align-items:center;justify-content:center;min-height:0;}
+.cmp2 .col{display:flex;flex-direction:column;align-items:center;}
+.cmp2 .mini{width:300px;background:#0F1216;border-radius:34px;padding:5px;box-shadow:0 20px 44px rgba(16,20,24,.16);}
+.cmp2 .mini img{width:100%;display:block;border-radius:30px;}
+.cmp2 h3{font-size:13pt;font-weight:700;margin-top:5mm;}
+.cmp2 .w{font-size:6.8pt;letter-spacing:.2em;color:#9AA3AE;margin-top:1.8mm;}
+.cmp2 .w2{font-size:6.4pt;color:#2B5CE6;letter-spacing:.06em;margin-top:1.2mm;}
+.cmp2 p{font-size:8pt;color:#5A6470;line-height:1.66;margin-top:3mm;text-align:center;padding:0 2mm;}
+.m3{display:flex;gap:8mm;border-top:1px solid #E3E7EA;padding-top:5mm;margin-bottom:2mm;}
+.m3 div{flex:1;}
+.m3 b{font-size:8.8pt;font-weight:700;display:block;}
+.m3 span{font-size:7.4pt;color:#5A6470;line-height:1.62;display:block;margin-top:1.4mm;}
+
+/* 能力 */
+.cap3{display:flex;gap:10mm;margin-top:8mm;}
+.cap3 .col{flex:1;}
+.cap3 .col .k{font-size:6.6pt;letter-spacing:.18em;color:#9AA3AE;margin-bottom:4mm;}
+.cap3 .col .items{display:flex;flex-direction:column;gap:2.4mm;align-items:flex-start;}
+.cap3 .col .items span{font-size:8pt;padding:1.9mm 3.8mm;border-radius:4mm;border:1px solid #E3E7EA;color:#39414B;}
+.cap3 .col .items .on{background:#101418;border-color:#101418;color:#fff;}
+.cap3 .col p{font-size:7.6pt;color:#7A8590;line-height:1.75;margin-top:5mm;}
+.quote{margin-top:auto;background:#0F1318;border-radius:3mm;padding:9mm;color:#fff;}
+.quote .k{font-size:6.4pt;letter-spacing:.18em;color:#4FD1B0;margin-bottom:4.5mm;}
+.quote .t{font-size:14.5pt;font-weight:700;line-height:1.62;}
+.quote .t span{color:#4FD1B0;}
+.contact{display:flex;gap:11mm;margin-top:9mm;border-top:1px solid #E3E7EA;padding-top:5.5mm;}
+.contact .k{font-size:6.2pt;letter-spacing:.18em;color:#9AA3AE;}
+.contact .v{font-size:9.2pt;color:#101418;font-weight:600;margin-top:1.8mm;}
+.contact a{color:#2B5CE6;text-decoration:none;}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #E3E7EA;padding-top:5.5mm;margin-top:auto;margin-bottom:5mm;}
+.sign .n{font-size:14pt;font-weight:700;letter-spacing:-.01em;}
+.sign .s{font-size:8.2pt;color:#5A6470;margin-top:1.8mm;}
+.sign .r{text-align:right;font-size:7.2pt;color:#9AA3AE;line-height:1.8;}
+/* ===== Web 浏览层 ===== */
+body{background:#E8ECF0;}
+#bar{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:9px 18px;background:rgba(255,255,255,.94);border-bottom:1px solid #DFE4E9;font-size:12px;color:#39414B;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+#bar .brand b{font-size:13px;color:#101418;}
+#bar .cnt{color:#9AA3AE;margin-left:4px;}
+#bar .links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end;}
+#bar a{color:#2B5CE6;text-decoration:none;font-weight:600;}
+#bar a:hover{text-decoration:underline;}
+#bar button{font:inherit;font-weight:600;color:#2B5CE6;background:#fff;border:1px solid #C9D6F3;
+  border-radius:99px;padding:3px 11px;cursor:pointer;}
+#bar button:hover{background:#F2F6FF;}
+.pages{padding:18px 0 48px;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.page{zoom:var(--s,1);box-shadow:0 8px 26px rgba(16,20,24,.12);}
+@media (max-width:720px){#bar{flex-direction:column;align-items:flex-start;gap:6px;}#bar .links{gap:10px;font-size:11px;}}
+@media print{#bar{display:none;}.pages{padding:0;gap:0;}.page{zoom:1!important;box-shadow:none;}}</style>
+</head>
+<body>
+<div id="bar">
+  <div class="brand"><b>蒋廷墚</b> · UI 作品集 <span class="cnt">10 页</span></div>
+  <div class="links">
+    <a href="https://github.com/keep-jtl/xiaojiang" target="_blank" rel="noopener">小财通 源码</a>
+    <a href="https://github.com/keep-jtl/metano-diary" target="_blank" rel="noopener">Metano 源码</a>
+    <a href="https://keep-jtl.github.io/yunqi-villa-3d/" target="_blank" rel="noopener">3D 数字样板间</a>
+    <button onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+</div>
+<div class="pages">
+
+<!-- P1 封面 -->
+<div class="page cover">
+  <div class="shot"><img src="assets/xltc_fund_c.jpg"></div>
+  <div class="in">
+    <div class="kick">UI PORTFOLIO · 2026</div>
+    <h1>两款工具类 App<br><span>从第一版到每天在用</span></h1>
+    <div class="tagline">界面设计 · 交互设计 · 视觉规范 · 独立实现</div>
+    <div class="demo"><span class="tag">示意数据</span>界面中的金额与持仓<br>仅为展示效果，非真实资产</div>
+    <div class="pills"><span>小财通 · 个人基金工具</span><span>Metano · 情绪与习惯记录</span></div>
+    <div class="idcard">
+      <div><div class="k">姓名</div><div class="v">蒋廷墚</div></div>
+      <div><div class="k">方向</div><div class="v">UI / 产品设计</div></div>
+      <div><div class="k">届别</div><div class="v">2027 届</div></div>
+      <div class="r"><div class="k">地点</div><div class="v">重庆</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- P2 概览 -->
+<div class="page">
+  <div class="top"><div class="l">作品概览</div><div class="r">02</div></div>
+  <div class="head">
+    <h2>两款产品，两条设计路径</h2>
+    <p class="sub">一个解决"钱看得太散"，一个解决"记录坚持不下去"。两种完全不同的界面难题。</p>
+  </div>
+  <div class="ov">
+    <div class="c">
+      <div class="mini"><img src="assets/xltc_fund_c.jpg"></div>
+      <div class="k">PROJECT 01</div>
+      <h3>小财通</h3>
+      <p>个人基金持仓与收支工具。持仓、自选、事件、账本、盯盘放在一个 App 里，数据只存本地。</p>
+      <div class="tags"><span class="on">移动端</span><span class="on">桌面端</span><span>数据密度</span><span>本地优先</span></div>
+      <div class="m">当前 0.1.0-preview-r6.3　·　<b style="color:#2B5CE6;font-weight:600;">图中金额为示意数据</b></div>
+      <div class="gh">GitHub 源码 · <a href="https://github.com/keep-jtl/xiaojiang">keep-jtl/xiaojiang</a></div>
+    </div>
+    <div class="c">
+      <div class="mini"><img src="assets/metano_today_c.jpg"></div>
+      <div class="k">PROJECT 02</div>
+      <h3>Metano</h3>
+      <p>情绪与习惯记录 App。把"打卡"改成"今天怎么样"，用表情转盘、插画开屏和回顾页做正反馈。</p>
+      <div class="tags"><span class="oo">情感化设计</span><span>表情交互</span><span>手绘视觉</span></div>
+      <div class="m">当前 0.7.15</div>
+      <div class="gh">GitHub 源码 · <a href="https://github.com/keep-jtl/metano-diary">keep-jtl/metano-diary</a></div>
+    </div>
+  </div>
+  <div class="role">
+    <div class="k">我的角色</div>
+    <div class="v">产品定义 · 信息架构 · 交互设计 · 视觉设计 · 动效 · 前端实现　<b style="color:#101418;">全部独立完成</b></div>
+  </div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>02</span></div>
+</div>
+
+<!-- P3 小财通 我的基金 -->
+<div class="page">
+  <div class="top"><div class="l">小财通 <em>· 我的基金</em></div><div class="r">PROJECT 01 / 01</div></div>
+  <div class="head">
+    <h2>一屏说完：多少钱，赚没赚</h2>
+    <p class="sub">持仓和自选分开放，资产总览压在最上面。</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><img src="assets/xltc_fund_c.jpg"></div>
+    <div class="notes">
+      <div class="dnote"><b>示意数据</b><span>图中金额与持仓仅为展示效果，非真实资产。</span></div>
+      <div class="note"><b>01</b><h4>资产总览做成一张卡</h4><p>市值、累计收益、今日盈亏压进一块，一个视线读完，不用翻页自己加。</p></div>
+      <div class="note"><b>02</b><h4>持仓与自选分两个 tab</h4><p>已经买的和想买的，是两件事，不能混在一个列表里。</p></div>
+      <div class="note"><b>03</b><h4>每只基金直接给成本和份额</h4><p>收益不是估的。成本价、份额、投入成本都摆出来，数字能对得上。</p></div>
+      <div class="note"><b>04</b><h4>主色是蓝，不是红绿</h4><p>红绿只留给涨跌数字。整页铺红绿会让人焦虑，也不好看。</p></div>
+    </div>
+  </div>
+  <div class="concl"><i>结论</i><div>理财工具的第一屏不是"信息全"，是<b>先回答一个最急的问题</b>。</div></div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>03</span></div>
+</div>
+
+<!-- P4 小财通 记账本 -->
+<div class="page">
+  <div class="top"><div class="l">小财通 <em>· 记账本</em></div><div class="r">PROJECT 01 / 02</div></div>
+  <div class="head">
+    <h2>把"这个月还能花多少"顶到最上面</h2>
+    <p class="sub">预算是主问题，流水是明细。顺序不能反。</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><img src="assets/xltc_book_c.jpg"></div>
+    <div class="notes">
+      <div class="dnote"><b>示意数据</b><span>图中金额、预算与流水仅为展示效果，非真实账目。</span></div>
+      <div class="note"><b>01</b><h4>今天还能花 ¥649，写成一句话</h4><p>把月预算拆到每天。用户真正想知道的是"今天还能不能花"，不是"这个月花了多少"。</p></div>
+      <div class="note"><b>02</b><h4>环形进度显示已用比例</h4><p>14% 一眼看懂，不需要在脑子里做除法。</p></div>
+      <div class="note"><b>03</b><h4>流水带分类色点</h4><p>扫一眼就知道钱花在哪类，不用逐条读文字。</p></div>
+      <div class="note"><b>04</b><h4>本地保存 · 不联网</h4><p>账本是最私密的数据。写在标题栏上，比写十页隐私政策有用。</p></div>
+    </div>
+  </div>
+  <div class="concl"><i>结论</i><div>记账最难的不是记，是<b>记完还愿意回来看一眼</b>。</div></div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>04</span></div>
+</div>
+
+<!-- P5 小财通 事件详情 -->
+<div class="page">
+  <div class="top"><div class="l">小财通 <em>· 事件详情</em></div><div class="r">PROJECT 01 / 03</div></div>
+  <div class="head">
+    <h2>一条资讯，给到能判断的程度</h2>
+    <p class="sub">不是标题列表，是"这件事跟我有什么关系"。</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><img src="assets/xltc_event_c.jpg"></div>
+    <div class="notes">
+      <div class="note"><b>01</b><h4>涨幅放右上角</h4><p>先给结论，再给理由。用户判断"要不要看下去"，只需要一个数字。</p></div>
+      <div class="note"><b>02</b><h4>赛道逻辑 / 观察信号分块</h4><p>把"该怎么看这件事"写成结构，而不是堆一段资讯原文。</p></div>
+      <div class="note"><b>03</b><h4>相关基金标注"非推荐"</h4><p>边界直接写在界面上。合规不是免责声明，是设计的一部分。</p></div>
+      <div class="note"><b>04</b><h4>从事件到标的只要一步</h4><p>每只基金后面都有"查看"，不用退出去重新搜。</p></div>
+    </div>
+  </div>
+  <div class="concl"><i>结论</i><div>资讯页最容易做成信息垃圾场。这一页克制在<b>三段之内</b>。</div></div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>05</span></div>
+</div>
+
+<!-- P6 小财通 我的 -->
+<div class="page">
+  <div class="top"><div class="l">小财通 <em>· 设置与定位</em></div><div class="r">PROJECT 01 / 04</div></div>
+  <div class="head">
+    <h2>把产品的边界写在设置里</h2>
+    <p class="sub">能做什么、不做什么，一页看完。</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><img src="assets/xltc_mine_c.jpg"></div>
+    <div class="notes">
+      <div class="note"><b>01</b><h4>版本号直接写在界面上</h4><p>0.1.0-preview-r6.3。迭代了多少版，不用自己说，界面会说。</p></div>
+      <div class="note"><b>02</b><h4>"不交易、不荐基、不预测涨跌"</h4><p>把不做的事写成三条，比堆功能更能建立信任。</p></div>
+      <div class="note"><b>03</b><h4>数据在哪，一句话说清</h4><p>本地 SQLite，不上传。隐私不是条款，是产品结构。</p></div>
+      <div class="note"><b>04</b><h4>账本独立成一个入口</h4><p>基金和记账是两类需求，共用一套视觉但不互相打扰。</p></div>
+    </div>
+  </div>
+  <div class="concl"><i>结论</i><div>一个工具的可信度，藏在它<b>愿意承认的边界</b>里。</div></div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>06</span></div>
+</div>
+
+<!-- P7 Metano 开屏 -->
+<div class="page">
+  <div class="top"><div class="l">Metano <em>· 开屏</em></div><div class="r">PROJECT 02 / 01</div></div>
+  <div class="head">
+    <h2>每天第一屏，是一句话，不是任务清单</h2>
+    <p class="sub">打开先给情绪，不给待办。这是这个 App 和别的习惯工具最大的差别。</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><img src="assets/metano_open_c.jpg"></div>
+    <div class="notes">
+      <div class="note o"><b>01</b><h4>一张手绘插画，每天换</h4><p>不是图标拼出来的界面。插画负责"今天想打开"，功能负责"打开之后"。</p></div>
+      <div class="note o"><b>02</b><h4>"今天的第一句话"</h4><p>一句鼓励，不要求任何操作。用户可以直接关掉，不算爽约。</p></div>
+      <div class="note o"><b>03</b><h4>只有一个按钮：收下这句话</h4><p>唯一动作。不逼记录、不逼打卡、不弹权限。</p></div>
+    </div>
+  </div>
+  <div class="concl"><i>结论</i><div>习惯类 App 最大的敌人是<b>"一打开就有压力"</b>。</div></div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>07</span></div>
+</div>
+
+<!-- P8 Metano 今日 -->
+<div class="page">
+  <div class="top"><div class="l">Metano <em>· 今日</em></div><div class="r">PROJECT 02 / 02</div></div>
+  <div class="head">
+    <h2>情绪入口做成转盘，不做打分</h2>
+    <p class="sub">说"今天怎么样"，比说"打几分"容易得多。</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><img src="assets/metano_today_c.jpg"></div>
+    <div class="notes">
+      <div class="note o"><b>01</b><h4>八个表情围成一圈</h4><p>靠直觉选，不用先换算成 1-5 分。省掉的那一步，就是坚持下来的原因。</p></div>
+      <div class="note o"><b>02</b><h4>今日一问，不是空白输入框</h4><p>"今天有什么小事让你开心？"给一个问题，人才知道写什么。</p></div>
+      <div class="note o"><b>03</b><h4>待办放在情绪下面</h4><p>先照顾状态，再处理事情。顺序本身就是态度。</p></div>
+      <div class="note o"><b>04</b><h4>日期是整页最大的字</h4><p>打开第一眼就知道"今天是哪天"，记录才有时间感。</p></div>
+    </div>
+  </div>
+  <div class="concl"><i>结论</i><div>记录的门槛，等于<b>界面的想象力</b>。</div></div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>08</span></div>
+</div>
+
+<!-- P9 对比 -->
+<div class="page">
+  <div class="top"><div class="l">设计方法</div><div class="r">09</div></div>
+  <div class="head">
+    <h2>两套语言，一个方法</h2>
+    <p class="sub">同一双手做出来的两个产品，视觉完全不同——因为要解决的是两种情绪。</p>
+  </div>
+  <div class="cmp2">
+    <div class="col">
+      <div class="mini"><img src="assets/xltc_fund_c.jpg"></div>
+      <h3>小财通</h3>
+      <div class="w">密度优先</div>
+      <div class="w2">图中金额为示意数据</div>
+      <p>蓝色、卡片、紧凑。用户来这里是要答案，不是要放松。</p>
+    </div>
+    <div class="col">
+      <div class="mini"><img src="assets/metano_today_c.jpg"></div>
+      <h3>Metano</h3>
+      <div class="w">情绪优先</div>
+      <p>米白、留白、手绘。用户来这里是要被接住，不是被考核。</p>
+    </div>
+  </div>
+  <div class="m3">
+    <div><b>一屏一个主问题</b><span>每页只回答一件事，其余退到二级页。</span></div>
+    <div><b>数字先于解释</b><span>先给结论，再给理由和依据。</span></div>
+    <div><b>默认值就是态度</b><span>本地保存、非推荐、不打分，都是设计决策。</span></div>
+  </div>
+  <div class="concl"><i>方法</i><div>先定"用户此刻的情绪"，再定<b>密度和颜色</b>。风格是结果，不是起点。</div></div>
+  <div class="foot"><span>蒋廷墚 · UI 作品集</span><span>09</span></div>
+</div>
+
+<!-- P10 能力 -->
+<div class="page">
+  <div class="top"><div class="l">能力与联系</div><div class="r">10</div></div>
+  <div class="head"><h2>我能做什么</h2></div>
+  <div class="cap3">
+    <div class="col">
+      <div class="k">设计</div>
+      <div class="items"><span class="on">信息架构</span><span class="on">交互设计</span><span class="on">视觉设计</span><span>动效设计</span><span>设计规范</span></div>
+      <p>两款产品的结构、页面、视觉和动效，全部由我定义。</p>
+    </div>
+    <div class="col">
+      <div class="k">工具</div>
+      <div class="items"><span>Figma</span><span>Photoshop</span><span>After Effects</span><span>Blender</span><span>AI 辅助设计</span></div>
+      <p>每天在用，不是"了解"。动效用 AE，三维用 Blender。</p>
+    </div>
+    <div class="col">
+      <div class="k">实现</div>
+      <div class="items"><span>前端</span><span>Python</span><span>Capacitor</span><span>双端打包</span></div>
+      <p>设计稿不是终点。两款 App 都是我自己写、自己打包、自己发版。</p>
+    </div>
+  </div>
+  <div class="quote">
+    <div class="k">一句话</div>
+    <div class="t">两款 App 从需求、界面、交互、动效到实现，<br>一个人走完了全程，<span>并且都在持续发版</span>。</div>
+  </div>
+  <div class="contact">
+    <div><div class="k">电话</div><div class="v">17782036351</div></div>
+    <div><div class="k">邮箱</div><div class="v">3077964548@qq.com</div></div>
+    <div><div class="k">BOSS 直聘</div><div class="v">蒋廷墚 · 在线沟通</div></div>
+    <div><div class="k">GITHUB</div><div class="v" style="font-size:7pt;line-height:1.85;"><a href="https://github.com/keep-jtl/xiaojiang">keep-jtl/xiaojiang</a><br><a href="https://github.com/keep-jtl/metano-diary">keep-jtl/metano-diary</a></div></div>
+  </div>
+  <div class="sign">
+    <div><div class="n">蒋廷墚</div><div class="s">UI / 产品设计　·　2027 届　·　重庆</div></div>
+    <div class="r">可提供：完整安装包 · 交互演示 · 源码</div>
+  </div>
+</div>
+
+</div>
+<script>
+(function(){function fit(){var vw=document.documentElement.clientWidth;
+var target=Math.min(vw-20,820);var s=Math.max(.26,Math.min(1,target/793.7));
+document.documentElement.style.setProperty('--s',s.toFixed(4));}
+fit();window.addEventListener('resize',fit);})();
+</script>
+</body>
+</html>
